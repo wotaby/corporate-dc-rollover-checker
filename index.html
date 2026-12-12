@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企業型DC 6ヶ月期限＆自動移換 実質損得チェッカー（2026年12月改正対応）</title>
+<meta name="description" content="退職・転職時の企業型DC「6ヶ月期限＆自動移換ペナルティ」と、iDeCo・転職先移換の実質損得を試算する無料ツール。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>企業型DC 6ヶ月期限＆自動移換<br>実質損得チェッカー</h1>
+<p class="sub">2026年12月改正対応・入力は端末内のみで処理（外部送信なし）</p></header>
+<main>
+<section class="card"><h2>プリセット <span class="badge">参考目安（2026年12月時点）</span></h2>
+<div class="presets">
+<button type="button" data-preset="standard">標準転職・iDeCo移換</button>
+<button type="button" data-preset="newdc">転職先DCあり・6.2万枠</button>
+<button type="button" data-preset="blank">無職ブランク・運用指図者</button>
+<button type="button" data-preset="age50">50代・受取年齢注意</button>
+</div></section>
+<section class="card"><h2>退職時の企業型DC状況</h2>
+<label>企業型DC資産残高（円）<input type="number" id="dcBalance" min="0" step="1"></label>
+<label>現在年齢（歳）<input type="number" id="currentAge" min="20" max="69" step="1"></label>
+<label>確定拠出年金 通算加入月数（月）<input type="number" id="pastDcMonths" min="1" max="480" step="1"></label>
+<label>資格喪失からの経過月数（月）<input type="number" id="monthsSinceLoss" min="0" max="120" step="1"></label>
+<label>自動移換で放置した場合の比較年数（年）<input type="number" id="autoLeaveYears" min="1" max="35" step="1"></label>
+<p><span class="badge">参考目安（2026年12月時点）</span> 初期値は目安です。手入力で上書きできます。</p></section>
+<section class="card"><h2>移換先・運用・節税条件</h2>
+<label class="chk"><input type="checkbox" id="hasNewCorpDc"> 転職先に企業型DC制度がある</label>
+<label>転職先DCの事業主掛金＋DB相当額（月額・円）<input type="number" id="newCorpDcEmployerContrib" min="0" step="1"></label>
+<label>iDeCo移換後の新規掛金（月額・円／0円で運用指図者）<input type="number" id="idecoMonthlyContrib" min="0" max="75000" step="1"></label>
+<label>iDeCo運営管理機関手数料（月額・円）<input type="number" id="idecoAdminFeeMonthly" min="0" step="1"></label>
+<label>想定運用年数（年）<input type="number" id="investYears" min="1" max="40" step="1"></label>
+<label>想定運用利回り（年率 %）<input type="number" id="expectedReturnPct" min="0" max="10" step="0.1"></label>
+<label>限界税率（%）<input type="number" id="marginalTaxRatePct" min="0" max="60" step="0.01"></label>
+<label class="chk"><input type="checkbox" id="isIdecoIneligible"> 国民年金保険料免除等でiDeCo加入不可の要件に該当</label>
+<p><span class="badge">参考目安（2026年12月時点）</span> 手数料: 自動移換 初回4,348円・4ヶ月目以降98円/月・再移換550円／iDeCo 新規2,829円・加入者186円/月＋運営管理手数料・運用指図者66円/月（国基連手数料は2027年1月に月120円へ改定予定）。</p>
+<div class="actions"><button type="button" id="resetBtn">初期値リセット</button></div></section>
+<section class="card" id="result" aria-live="polite"><h2>診断結果</h2>
+<div class="summary" id="summary"></div>
+<div id="warnings"></div>
+<h3>最終資産（運用終了時）の比較</h3><div id="chartAssets"></div>
+<h3>自動移換 手数料内訳</h3><div id="chartFees"></div>
+<div class="actions"><button type="button" id="copyBtn">移換アクションチェックリストをコピー</button><span id="copyMsg" role="status"></span></div>
+</section>
+<section class="card"><h2>関連リンク</h2><ul class="links">
+<li><a href="https://note.com/wotaby" target="_blank" rel="noopener">【2026年12月最新】退職したら6ヶ月以内！企業型DCの自動移換を防ぐ完全手順（note解説）</a></li>
+<li><a href="https://www.amazon.co.jp/s?k=iDeCo+%E4%BC%81%E6%A5%AD%E5%9E%8BDC+%E9%81%8B%E7%94%A8&amp;tag=henachokoo09-22" target="_blank" rel="noopener sponsored">iDeCo・確定拠出年金の実用書籍を探す（Amazon／PR）</a></li>
+</ul></section>
+</main>
+<footer><p>本ツールは確定拠出年金法・国民年金基金連合会公表資料・税法に基づく概算シミュレーションです。実際の受取額・手数料・税額は金融機関の手数料体系、運用商品の信託報酬、勤務先規約、課税所得により異なります。自動移換の確認は国民年金基金連合会 自動移換者専用コールセンター（03-5958-3736）、移換手続きは移換先の運営管理機関または転職先の人事・総務窓口へ。投資助言ではありません。</p></footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

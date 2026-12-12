@@ -1,0 +1,8 @@
+[
+{"id":"T01","in":{},"exp":{"asset2":16820079,"fee2":65325,"taxSaving2":1358112,"autoDirectFeeTotal":10484,"asset3":12673548,"lifetimePenaltyGap":4389051}},
+{"id":"T02","in":{"hasNewCorpDc":true,"newCorpDcEmployerContrib":25000,"idecoMonthlyContrib":37000},"exp":{"asset1":20032360,"idecoMaxLimit":37000,"asset2":27321749,"taxSaving2":2512496,"asset3":20351364,"lifetimePenaltyGap":7419045}},
+{"id":"T03","in":{"dcBalance":1000000,"idecoMonthlyContrib":0,"autoLeaveYears":3,"investYears":25},"exp":{"asset2":2672155,"fee2":22629,"taxSaving2":0,"autoDirectFeeTotal":8132,"asset3":2353121,"lifetimePenaltyGap":319034}},
+{"id":"T04","in":{"currentAge":53,"pastDcMonths":48,"autoLeaveYears":3,"investYears":7},"exp":{"startAgeA":60,"totalMonthsRouteA":132,"asset2":3897116,"taxSaving2":339528,"startAgeB":61,"totalMonthsRouteB":96,"asset3":2776466,"lifetimePenaltyGap":1266162}},
+{"id":"T05","in":{"dcBalance":50000,"idecoMonthlyContrib":0,"idecoAdminFeeMonthly":440,"autoLeaveYears":10,"investYears":10,"expectedReturnPct":3.0},"exp":{"fee2":63549,"asset2":0,"autoDirectFeeTotal":16364}},
+{"id":"T06","in":{"dcBalance":15000,"monthsSinceLoss":7,"autoLeaveYears":1,"idecoMonthlyContrib":0,"expectedReturnPct":0.0,"investYears":1},"exp":{"isExpired6Months":true,"canWithdrawSmall":false,"asset2":11379,"fee2":3621,"autoDirectFeeTotal":5780,"asset3":9220,"lifetimePenaltyGap":2159}}
+]
